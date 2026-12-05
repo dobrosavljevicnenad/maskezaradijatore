@@ -1,94 +1,62 @@
-<main class="page-wrap">
+<main class="metal-page">
+  <section class="metal-frame metal-hero grid items-center gap-8 lg:gap-14" aria-labelledby="metal-title">
+    <div class="hero-copy">
+      <h1 id="metal-title">Metalne maske za radijatore</h1>
+      <p class="hero-lead">Od čeličnog lima debljine 1,5 mm izrađujemo masku po meri vašeg radijatora. Vi birate uzorak i boju.</p>
+      <div class="offer">
+        <p class="font-bold text-2xl">{{ prikazaniModel.cena }} RSD</p>
+        <p>Za sve dimenzije i uzorke</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-x-6 gap-y-3">
+        <a [href]="phoneHref" class="metal-button">Pozovite za porudžbinu</a>
+        <a routerLink="/maske-za-radijatore-cena" class="text-link">Pogledajte cenovnik</a>
+      </div>
+    </div>
 
-  <section class="page-hero">
-    <p class="eyebrow">Naš materijal</p>
-    <h1>Metalne maske za radijatore</h1>
-    <p class="lead">Od plastificiranog lima, CNC izradom – trajne, moderne i otporne na temperaturu.</p>
-  </section>
-
-  <section class="section-wrap">
-    <div class="feature-showcase">
-      <figure class="showcase-img">
-        <img src="assets/maska-za-radijator.png" alt="Metalna maska za radijator od plastificiranog lima" loading="lazy" />
-      </figure>
-      <div class="showcase-text">
-        <h2>Zašto plastificirani lim?</h2>
-        <ul class="feature-list">
-          <li><strong>Otpornost na temperaturu</strong> – podnosi toplotu radijatora bez deformacija</li>
-          <li><strong>Lako čišćenje</strong> – površina se briše vlažnom krpom</li>
-          <li><strong>Dugotrajnost</strong> – ne hrđa, ne puca, ne bledi</li>
-          <li><strong>Tačna izrada</strong> – CNC rezanje za precizne mere</li>
-          <li><strong>Izbor boja</strong> – bela, crna, antracit i RAL palete</li>
-        </ul>
-        <a [href]="phoneHref" class="btn-primary">Naručite odmah</a>
+    <div class="model-view">
+      <img [src]="prikazaniModel.slika" [alt]="'Metalna maska za radijator u enterijeru, model ' + prikazaniModel.naziv"
+        class="model-image" fetchpriority="high" />
+      <div class="model-picker" role="group" aria-label="Izaberite uzorak za prikaz">
+        @for (model of modeli; track model.slika) {
+          <button type="button" [attr.aria-pressed]="model === prikazaniModel" (click)="prikazaniModel = model">{{ model.naziv }}</button>
+        }
       </div>
     </div>
   </section>
 
-  <section class="seo-section">
-    <h2>Metalne vs. drvene maske za radijatore</h2>
-    <p>
-      <strong>Metalne maske za radijatore</strong> su trajnije, lakše za održavanje i otpornije na vlagu
-      od drvenih alternativa. Plastificirani lim ne reaguje na promene temperature i vlage, što ga čini
-      idealnim izborom za kupatila, kuhinje i prostorije sa centralnim grejanjem.
-    </p>
-    <p>
-      Drvene maske mogu izgledati toplo i prirodno, ali reaguju na vlagu – bubre, pucaju i zahtevaju
-      redovno farbanje. <strong>Metalna maska za radijator</strong> od plastificiranog lima ne traži
-      nikakvo održavanje – dovoljno je obrisati je vlažnom krpom.
-    </p>
-
-    <p>
-      Ako pripremate sopstveni motiv ili crtež za sečenje metalnog panela, na našem sajtu laseri.rs
-      pročitajte <a href="https://laseri.rs/priprema-crteza-za-lasersko-secenje" class="!font-semibold !text-gray-950 !underline !underline-offset-4">kako pripremiti crtež za lasersko sečenje</a>.
-      Vodič objašnjava formate fajlova, mere i podatke potrebne za procenu izrade.
-      Za gotovu masku za radijator nastavite sa izborom modela i dimenzija na ovom sajtu.
-    </p>
-
-    <h2>Boje i uzorci metalnih maski za radijatore</h2>
-    <p>
-      Sve <strong>metalne maske za radijatore</strong> izrađujemo u sledećim bojama:
-    </p>
-    <ul>
-      <li><strong>Bela</strong> – RAL 9016, najtraženija boja, uklapa se u svaki enterijer</li>
-      <li><strong>Antracit</strong> – RAL 7016, moderan tamnosivi ton za savremene prostore</li>
-      <li><strong>Crna</strong> – RAL 9005, za industrijski i loft stil</li>
-      <li><strong>RAL po izboru</strong> – prilagođavamo boju prema vašem enterijeru</li>
-    </ul>
-    <p>
-      Površina se tretira prašnim lakovanjem (powder coating) na 180°C – otporna je na ogrebotine,
-      UV zrake i temperaturu radijatora. Boja ne bledi godinama.
-    </p>
-
-    <h2>Gde se koriste metalne maske za radijatore?</h2>
-    <p>
-      <strong>Metalne maske za radijatore</strong> od plastificiranog lima prikladne su za sve prostorije:
-    </p>
-    <ul>
-      <li><strong>Dnevna soba</strong> – elegantno sakrivaju radijator i postaju deo nameštaja</li>
-      <li><strong>Spavaća soba</strong> – tihi element koji ne ometa estetiku prostora</li>
-      <li><strong>Kupatilo</strong> – otporne na vlagu i paru, za razliku od drvenih maski</li>
-      <li><strong>Kuhinja</strong> – lako se čiste od masnoće i pare</li>
-      <li><strong>Kancelarija i poslovni prostori</strong> – profesionalan izgled, nisko održavanje</li>
-      <li><strong>Dečija soba</strong> – bez oštrih ivica, sprečavaju dodir dece sa vrelim radijatorom (više u tekstu <a routerLink="/maska-za-radijator-zastita-za-decu">maska za radijator kao zaštita za decu</a>)</li>
-    </ul>
-
-    <h2>Česta pitanja o metalnim maskama za radijatore</h2>
-    <dl>
-      <dt><strong>Da li metalna maska za radijator smanjuje grejanje?</strong></dt>
-      <dd>Ne. Perforirana i lamelna površina propušta topao vazduh sa gubitkom manjim od 5%. Možete koristiti masku bez brige o efikasnosti grejanja.</dd>
-      <dt><strong>Kako se čisti metalna maska za radijator?</strong></dt>
-      <dd>Dovoljno je obrisati vlažnom krpom. Za jaču prljavštinu koristite blagi deterdžent. Ne koristite abrazivna sredstva koja mogu ogrebati površinu.</dd>
-      <dt><strong>Koliko dugo traje metalna maska za radijator?</strong></dt>
-      <dd>Plastificirani lim s prašnim lakovanjem traje 15–20 godina bez potrebe za zamenom ili obnavljanjem. Materijal je isti koji se koristi za fasadne obloge.</dd>
-    </dl>
-
-    <div class="seo-links">
-      <a routerLink="/drvene-maske-za-radijatore">Drvene maske →</a>
-      <a routerLink="/maska-za-radijator-po-meri">Naruči po meri →</a>
-      <a routerLink="/kako-izabrati-masku-za-radijator">Kako izabrati →</a>
-      <a routerLink="/maske-za-radijatore-cena">Pogledaj cene →</a>
+  <section class="finish-section" aria-labelledby="finish-title">
+    <div class="metal-frame finish-layout grid gap-8 lg:grid-cols-2 lg:gap-16">
+      <div>
+        <h2 id="finish-title">Boja i završna obrada</h2>
+        <p>Uzorak sečemo na CNC mašini, a zatim lim plastificiramo praškastim lakiranjem. Glatka površina lako se čisti vlažnom krpom.</p>
+        <p>Za uklapanje sa stolarijom ili nameštajem možete odabrati i drugu nijansu iz RAL palete.</p>
+      </div>
+      <ul class="swatches grid grid-cols-3 gap-3 sm:gap-5" aria-label="Dostupne boje">
+        <li><span style="background: #f1f0ea"></span><strong>Bela</strong>RAL 9016</li>
+        <li><span style="background: #383e42"></span><strong>Antracit</strong>RAL 7016</li>
+        <li><span style="background: #151516"></span><strong>Crna</strong>RAL 9005</li>
+      </ul>
     </div>
   </section>
 
+  <section class="metal-frame metal-questions grid gap-8 lg:grid-cols-2 lg:gap-16" aria-labelledby="questions-title">
+    <div>
+      <h2 id="questions-title">Pre nego što naručite</h2>
+      <p>Za radijator u dnevnoj ili dečijoj sobi prvo proverite dimenzije i položaj cevi. Ako pripremate svoj motiv, pošaljite nam i crtež za sečenje.</p>
+      <div class="related-links">
+        <a routerLink="/maska-za-radijator-po-meri">Kako izgleda izrada po meri</a>
+        <a routerLink="/kako-izabrati-masku-za-radijator">Kako izabrati masku za radijator</a>
+        <a routerLink="/maska-za-radijator-zastita-za-decu">Maska za radijator u dečijoj sobi</a>
+        <a href="https://laseri.rs/priprema-crteza-za-lasersko-secenje">Priprema crteža za lasersko sečenje</a>
+      </div>
+    </div>
+    <div class="questions">
+      @for (stavka of pitanja; track stavka.pitanje) {
+        <details>
+          <summary>{{ stavka.pitanje }}</summary>
+          <p>{{ stavka.odgovor }}</p>
+        </details>
+      }
+    </div>
+  </section>
 </main>

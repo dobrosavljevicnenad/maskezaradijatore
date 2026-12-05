@@ -1,0 +1,35 @@
+.metal-page { color: #17283c; background: #faf9f7; }
+.metal-frame { max-width: 80rem; margin-inline: auto; padding-inline: clamp(1.25rem, 4vw, 3rem); }
+.metal-hero, .metal-questions { padding-block: clamp(2.5rem, 6vw, 6rem); }
+
+h1, h2 { font-weight: 800; letter-spacing: -.045em; text-wrap: balance; }
+h1 { font-size: clamp(2.65rem, 4.7vw, 4.25rem); line-height: .98; }
+h2 { font-size: clamp(2rem, 3.2vw, 3.2rem); line-height: 1.05; }
+.hero-lead, .finish-layout p, .metal-questions p { max-width: 48ch; margin-top: 1rem; line-height: 1.6; }
+.hero-lead { font-size: 1.15rem; }
+.offer { margin-block: 1.75rem; }
+
+.metal-button { background: #192c47; color: white; border-radius: 2rem; padding: .85rem 1.4rem; font-weight: 700; }
+.metal-button:hover { background: #294966; }
+.text-link, .related-links a { text-decoration: underline; text-underline-offset: .25em; }
+.metal-page :is(a, button, summary):focus-visible { outline: 3px solid #337ac0; outline-offset: 2px; }
+
+.model-view { background: #ece8e1; border-radius: 1.25rem; overflow: hidden; }
+.model-image { width: 100%; aspect-ratio: 3 / 2; object-fit: contain; display: block; }
+.model-picker { display: flex; gap: .25rem; padding: .5rem; background: #e7e8e7; }
+.model-picker button { flex: 1; min-height: 44px; border-radius: .8rem; font-weight: 600; }
+.model-picker button:hover { background: #d7dedf; }
+.model-picker button[aria-pressed=true] { color: white; background: #192c47; }
+
+.finish-section { background: #192c47; color: white; padding-block: clamp(2.75rem, 5vw, 5rem); }
+.finish-layout { align-items: center; }
+.finish-layout p { color: #e0e6eb; }
+.swatches li { color: #d6e0e8; }
+.swatches span { display: block; aspect-ratio: 1.4; border-radius: .5rem; }
+.swatches strong { display: block; color: white; margin-top: .7rem; }
+
+.related-links { display: grid; justify-items: start; gap: .65rem; margin-top: 1.5rem; }
+.questions details { border-bottom: 1px solid #ccd1d4; }
+.questions summary { padding-block: 1rem; cursor: pointer; font-weight: 650; }
+.questions p { margin: 0 0 1rem; }
+@media (min-width: 1024px) { .metal-hero { grid-template-columns: .85fr 1.15fr; } }

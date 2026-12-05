@@ -1,6 +1,7 @@
 import { Component, inject, OnDestroy } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Meta, Title } from '@angular/platform-browser';
+import { MaskeService } from '../../core/services/maske.service';
 import { SchemaService } from '../../core/services/schema.service';
 import { CanonicalService } from '../../core/services/canonical.service';
 import { SocialMetaService } from '../../core/services/social-meta.service';
@@ -15,6 +16,20 @@ import { SocialMetaService } from '../../core/services/social-meta.service';
 export class MetalneComponent implements OnDestroy {
   readonly phoneHref = 'tel:+381659775995';
   readonly phoneDisplay = '065 977 5995';
+  private readonly maskeService = inject(MaskeService);
+  readonly modeli = this.maskeService.getAll().map(maska => ({
+    naziv: maska.naziv.replace('Maska za radijator – ', ''),
+    slika: maska.slike[0],
+    cena: this.maskeService.formatCena(maska.cena)
+  }));
+  prikazaniModel = this.modeli[0];
+
+  readonly pitanja = [
+    { pitanje: 'Kako maska propušta toplotu?', odgovor: 'Otvori na masci omogućavaju strujanje vazduha oko radijatora. Pri izradi ostavljamo prostor za protok toplog vazduha.' },
+    { pitanje: 'Kako se čisti plastificirani lim?', odgovor: 'Površinu prebrišite vlažnom krpom. Za uporne mrlje koristite blagi deterdžent, a abrazivna sredstva izbegavajte kako biste sačuvali završni sloj.' },
+    { pitanje: 'Da li je metalna maska pogodna za kupatilo?', odgovor: 'Jeste. Čelični lim ne upija vlagu kao iverica ili MDF, a plastifikacija štiti njegovu površinu. Zato je pogodan i za kupatila i kuhinje.' }
+  ];
+
   private schema = inject(SchemaService);
   private canonical = inject(CanonicalService);
   private social = inject(SocialMetaService);
@@ -42,32 +57,11 @@ export class MetalneComponent implements OnDestroy {
     this.schema.inject('metalne-faq', {
       '@context': 'https://schema.org',
       '@type': 'FAQPage',
-      mainEntity: [
-        {
-          '@type': 'Question',
-          name: 'Zašto su metalne maske za radijatore bolje od drvenih?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Metalne maske za radijatore od plastificiranog lima su otpornije na vlagu, temperaturu i ogrebotine od drvenih. Ne bubre, ne pucaju i ne zahtevaju farbanje. Idealne su za kupatila, kuhinje i sve prostorije sa centralnim grejanjem.'
-          }
-        },
-        {
-          '@type': 'Question',
-          name: 'Koje boje su dostupne za metalne maske za radijatore?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Metalne maske za radijatore dostupne su u beloj, antracit, crnoj i RAL bojama po izboru. Površina je prašno lakovana (powder coating) što daje trajnu i otpornu završnicu.'
-          }
-        },
-        {
-          '@type': 'Question',
-          name: 'Da li metalna maska za radijator smanjuje grejanje?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Ne. Naše metalne maske za radijatore imaju perforiranu ili lamelnu površinu koja propušta topao vazduh. Gubitak toplotne efikasnosti je manji od 5%, što je zanemarljivo za svakodnevnu upotrebu.'
-          }
-        }
-      ]
+      mainEntity: this.pitanja.map(({ pitanje, odgovor }) => ({
+        '@type': 'Question',
+        name: pitanje,
+        acceptedAnswer: { '@type': 'Answer', text: odgovor }
+      }))
     });
   }
 

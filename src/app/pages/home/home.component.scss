@@ -1,31 +1,3 @@
-.container {
-  width: min(1100px, calc(100% - 32px));
-  margin: 0 auto;
-}
-
-.hero {
-  padding: 72px 0 48px;
-  background:
-    radial-gradient(circle at top left, #f0f0f0, transparent 35%),
-    #fafafa;
-}
-
-.hero-inner {
-  display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
-  gap: 32px;
-  align-items: center;
-}
-
-.eyebrow {
-  margin: 0 0 12px;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  font-size: 12px;
-  color: #777;
-  font-weight: 700;
-}
-
 h1 {
   margin: 0 0 18px;
   font-size: clamp(38px, 6vw, 64px);
@@ -34,108 +6,80 @@ h1 {
   color: #111;
 }
 
-.subtitle {
-  margin: 0 0 28px;
-  font-size: 18px;
-  line-height: 1.7;
-  color: #555;
-  max-width: 620px;
-}
+.model-nav {
 
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 14px;
-}
+  margin: 0 max(1.5rem, calc((100% - 75rem) / 2)) 2rem;
+  overflow: hidden;
+  border-radius: 1.5rem;
+  background: #192c47;
+  color: white;
 
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 48px;
-  padding: 0 20px;
-  border-radius: 12px;
-  text-decoration: none;
-  font-weight: 600;
-  transition: 0.2s ease;
-}
-
-.btn-primary {
-  background: #1f1f1f;
-  color: #fff;
-}
-
-.btn-primary:hover {
-  opacity: 0.92;
-}
-
-.btn-secondary {
-  background: #fff;
-  color: #1f1f1f;
-  border: 1px solid #d9d9d9;
-}
-
-.hero-card {
-  display: flex;
-  justify-content: center;
-}
-
-.mock-image {
-  width: 100%;
-  max-width: 460px;
-  aspect-ratio: 1 / 1;
-  border-radius: 28px;
-  border: 1px solid #e5e5e5;
-  background:
-    linear-gradient(135deg, #ffffff, #f1f1f1);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #888;
-  font-weight: 600;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08);
-}
-
-.features {
-  padding: 48px 0 72px;
-}
-
-.features h2 {
-  margin: 0 0 24px;
-  font-size: 32px;
-  color: #111;
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-}
-
-.feature-card {
-  background: #fff;
-  border: 1px solid #ebebeb;
-  border-radius: 20px;
-  padding: 24px;
-}
-
-.feature-card h3 {
-  margin: 0 0 10px;
-  font-size: 20px;
-}
-
-.feature-card p {
-  margin: 0;
-  color: #666;
-  line-height: 1.6;
-}
-
-@media (max-width: 900px) {
-  .hero-inner {
-    grid-template-columns: 1fr;
+  a {
+    display: grid;
+    align-content: center;
+    gap: .4rem;
+    padding: clamp(1.25rem, 3vw, 2.5rem);
+    transition: background-color .18s;
   }
+  a:nth-child(2) { background: #223b5a; }
+  a:nth-child(3) { background: #294966; }
+  a:hover, a:focus-visible { background: #12538a; }
+  a:focus-visible { outline: 3px solid white; outline-offset: -6px; }
+  strong { font-size: clamp(1.45rem, 2.3vw, 2.1rem); line-height: 1.15; letter-spacing: -.035em; }
+  span { color: #e1eaf2; }
+}
 
-  .grid {
-    grid-template-columns: 1fr;
+.material-section { margin-block: clamp(3rem, 6vw, 6rem); }
+
+.material-intro {
+  margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+  h2 {
+    max-width: 19ch;
+    font-size: clamp(2rem, 4vw, 3.65rem);
+    line-height: 1.03;
+    font-weight: 800;
+    letter-spacing: -.045em;
+    text-wrap: balance;
   }
+  p { max-width: 54ch; color: #374151; font-size: 1.1rem; line-height: 1.6; }
+}
+
+.material-photo { border-radius: 1.25rem; }
+.material-specs {
+  margin-bottom: 1.25rem;
+  div { padding-block: .9rem; border-bottom: 1px solid #cfd5da; }
+  div:first-child { padding-top: 0; }
+  dt { font-weight: 700; font-size: 1.15rem; color: #192c47; }
+  dd { margin-top: .25rem; color: #374151; line-height: 1.55; }
+}
+
+.material-more {
+  display: inline-block;
+  padding: .75rem 1.4rem;
+  border-radius: 2rem;
+  background: #192c47;
+  color: white;
+  font-weight: 600;
+  &:hover { background: #12538a; }
+}
+
+.material-services {
+  margin-top: 2rem;
+  h3 { font-weight: 700; }
+  a { color: #344760; text-decoration: underline; text-underline-offset: .25em; }
+  a:hover { color: #12538a; }
+}
+
+.material-section a:focus-visible { outline: 3px solid #245783; outline-offset: 3px; }
+
+@media (min-width: 640px) {
+  .model-nav { margin-inline: max(2.5rem, calc((100% - 75rem) / 2)); }
+}
+
+@media (min-width: 1024px) {
+  .material-panel { grid-template-columns: 1.35fr 1fr; }
+}
+
+@media (max-width: 639px) {
+  .material-services { flex-direction: column; }
 }

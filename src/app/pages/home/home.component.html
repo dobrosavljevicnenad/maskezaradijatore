@@ -126,41 +126,31 @@
       }
     </div>
 
-    <div class="!text-center !mt-10">
-      <a
-        routerLink="/kako-izmeriti-radijator-za-masku"
-        class="!inline-flex !items-center !gap-2 !bg-gray-950 !text-white !font-bold !py-4 !px-8 !rounded-full hover:!bg-black !transition"
-      >
-        Kako izmeriti masku za radijator
-      </a>
-    </div>
+    <aside class="mt-10 grid items-center gap-6 rounded-3xl bg-[#e1ebf1] p-6 sm:p-9 md:grid-cols-[1fr_0.65fr] lg:gap-16 lg:p-12" aria-labelledby="measure-invite">
+      <div>
+        <h2 id="measure-invite" class="max-w-lg !text-3xl !font-extrabold !leading-tight !tracking-tight text-[#192c47] sm:!text-4xl">Pripremite mere za svoju masku</h2>
+        <p class="my-4 max-w-lg leading-relaxed text-slate-700">Na primeru skice pogledajte kako da izmerite radijator sa ventilom i označite gde prolaze cevi i lajsne.</p>
+        <a routerLink="/kako-izmeriti-radijator-za-masku"
+          class="inline-flex min-h-12 items-center justify-center rounded-full bg-[#192c47] px-6 py-3 text-center font-bold text-white hover:bg-[#294966] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">
+          Kako izmeriti masku za radijator
+        </a>
+      </div>
+      <img src="assets/merenje/primer-skice.webp" width="1536" height="1024" loading="lazy"
+        class="mx-auto w-full max-w-sm rounded-xl" alt="Primer skice sa označenim merama prednje i bočne strane maske." />
+    </aside>
   </section>
 
-  <!-- KATEGORIJE – interni linkovi -->
-  <section class="!max-w-7xl !mx-auto !px-6 sm:!px-10 !pb-10" aria-label="Vrste maski za radijatore">
-    <div class="!grid sm:!grid-cols-2 lg:!grid-cols-4 !gap-4">
-      <a routerLink="/metalne-maske-za-radijatore"
-        class="!group !flex !items-center !gap-3 !bg-white !border !border-gray-200 !rounded-2xl !px-5 !py-4 !shadow-sm hover:!shadow-md hover:!border-gray-400 !transition-all !duration-200">
-        <span class="!text-2xl">🔩</span>
-        <span class="!font-semibold !text-gray-800 group-hover:!text-gray-950">Metalne maske</span>
-      </a>
-      <a routerLink="/drvene-maske-za-radijatore"
-        class="!group !flex !items-center !gap-3 !bg-white !border !border-gray-200 !rounded-2xl !px-5 !py-4 !shadow-sm hover:!shadow-md hover:!border-gray-400 !transition-all !duration-200">
-        <span class="!text-2xl">🪵</span>
-        <span class="!font-semibold !text-gray-800 group-hover:!text-gray-950">Drvene maske</span>
-      </a>
-      <a routerLink="/maska-za-radijator-po-meri"
-        class="!group !flex !items-center !gap-3 !bg-white !border !border-gray-200 !rounded-2xl !px-5 !py-4 !shadow-sm hover:!shadow-md hover:!border-gray-400 !transition-all !duration-200">
-        <span class="!text-2xl">📐</span>
-        <span class="!font-semibold !text-gray-800 group-hover:!text-gray-950">Po meri</span>
-      </a>
-      <a routerLink="/galerija"
-        class="!group !flex !items-center !gap-3 !bg-white !border !border-gray-200 !rounded-2xl !px-5 !py-4 !shadow-sm hover:!shadow-md hover:!border-gray-400 !transition-all !duration-200">
-        <span class="!text-2xl">🖼️</span>
-        <span class="!font-semibold !text-gray-800 group-hover:!text-gray-950">Galerija radova</span>
-      </a>
-    </div>
-  </section>
+  <nav class="model-nav grid md:grid-cols-3" aria-label="Modeli, izrada i radovi">
+    <a routerLink="/metalne-maske-za-radijatore">
+      <strong>Metalne maske</strong><span>Modeli od čeličnog lima</span>
+    </a>
+    <a routerLink="/maska-za-radijator-po-meri">
+      <strong>Po meri</strong><span>Izrada prema vašim dimenzijama</span>
+    </a>
+    <a routerLink="/galerija">
+      <strong>Galerija radova</strong><span>Gotove maske u enterijeru</span>
+    </a>
+  </nav>
 
   <!-- CENA + BENEFITI -->
   <section class="!max-w-7xl !mx-auto !px-6 sm:!px-10 !py-8">
@@ -212,82 +202,30 @@
     </div>
   </section>
 
-  <!-- LIM 1,5 MM – materijal i poređenje -->
-  <section class="!max-w-6xl !mx-auto !px-6 sm:!px-10 !py-14" aria-labelledby="lim-title">
-    <div class="!text-center !max-w-3xl !mx-auto !mb-10">
-      <p class="!text-sm !uppercase !tracking-[0.20em] !text-gray-500 !mb-3">Materijal</p>
-      <h2 id="lim-title" class="!text-3xl sm:!text-4xl lg:!text-5xl !font-black !tracking-[-0.03em] !text-gray-950">
-        Maske za radijatore od lima 1,5 mm
-      </h2>
+  <section class="material-section max-w-7xl mx-auto px-6 sm:px-10" aria-labelledby="lim-title">
+    <header class="material-intro grid items-end gap-4 lg:grid-cols-2 lg:gap-12">
+      <h2 id="lim-title">Maske za radijatore od lima 1,5&nbsp;mm</h2>
+      <p>Na CNC mašini sečemo čelični lim prema vašim merama. Gotova maska, koju kupci zovu
+        i kutija za radijator, prekriva radijator spreda i odozgo.</p>
+    </header>
+    <div class="material-panel grid items-center gap-6 lg:gap-12">
+      <img class="material-photo block w-full h-auto" src="assets/maska-za-radijator-linije.png"
+        alt="Maska za radijator od lima sa uzorkom linija, prikazana u enterijeru"
+        width="1536" height="1024" loading="lazy" />
+      <div class="material-copy">
+        <dl class="material-specs">
+          <div><dt>Završna obrada</dt><dd>Čelični lim plastificiramo praškastim lakiranjem u boji po vašem izboru.</dd></div>
+          <div><dt>Protok vazduha</dt><dd>Metal provodi toplotu, a otvori na maski propuštaju topao vazduh u prostoriju.</dd></div>
+          <div><dt>Održavanje</dt><dd>Lim ne upija vlagu. Za čišćenje plastificirane površine dovoljna je vlažna krpa.</dd></div>
+        </dl>
+        <a class="material-more" routerLink="/metalne-maske-za-radijatore">Više o metalnim maskama</a>
+      </div>
     </div>
-
-    <div class="!grid lg:!grid-cols-2 !gap-8">
-      <div class="!rounded-[2rem] !bg-white !border !border-gray-200 !shadow-sm !p-8 sm:!p-10 !space-y-4 !text-gray-700 !leading-relaxed">
-        <p>
-          Svaka <strong>maska za radijator</strong> koju pravimo izrađena je od čeličnog lima debljine
-          <strong>1,5 mm</strong>, isečena na CNC mašini i plastificirana (praškasto lakirana).
-          Takva maska je čvrsta, ne krivi se, ne upija vlagu i ne menja boju od toplote – za razliku od
-          maski od iverice ili medijapana koje se vremenom nadimaju i pucaju pored toplog radijatora.
-          Više o ovoj zaštiti završne obrade pogledajte na sajtu
-          <a href="https://plastifikacijasmederevo.rs" target="_blank" rel="noopener noreferrer" class="!font-semibold !text-gray-950 !underline !underline-offset-4">Plastifikacija Smederevo</a>.
-        </p>
-        <p>
-          Metal dobro provodi toplotu, pa <strong>maske za radijator</strong> od lima greju i same –
-          prostorija se zagreva gotovo jednako brzo kao sa otvorenim radijatorom. Perforacije i lamele
-          propuštaju topao vazduh, a plastificirana površina se čisti vlažnom krpom.
-        </p>
-        <p>
-          Mnogi kupci ih zovu i <strong>kutija za radijator</strong> ili zaštita za radijator – u pitanju je isti
-          proizvod: maska koja prekriva radijator sa prednje strane i odozgo, izrađena tačno po vašim merama.
-        </p>
-        <p>
-          Za druge elemente od lima, poput dekorativnih panela ili delova po tehničkom crtežu,
-          pogledajte našu uslugu <a href="https://laseri.rs/lasersko-secenje-lima" class="!font-semibold !text-gray-950 !underline !underline-offset-4">laserskog sečenja lima na laseri.rs</a>.
-          Uz crtež pošaljite materijal, debljinu i broj komada za proveru mogućnosti izrade.
-        </p>
-        <p>
-          Za dekorativnu zaštitu <strong>spoljne jedinice klima uređaja</strong> pogledajte i naše
-          <a href="https://maskezaklimu.rs" target="_blank" rel="noopener noreferrer" class="!font-semibold !text-gray-950 !underline !underline-offset-4">maske za klimu po meri</a>.
-        </p>
-      </div>
-
-      <div class="!rounded-[2rem] !bg-white !border !border-gray-200 !shadow-sm !p-8 sm:!p-10 !overflow-x-auto">
-        <h3 class="!text-xl !font-semibold !text-gray-950 !mb-5">Metalna ili drvena maska za radijator?</h3>
-        <table class="!w-full !text-sm !text-left">
-          <thead>
-            <tr class="!border-b !border-gray-200 !text-gray-500">
-              <th class="!py-2 !pr-3 !font-medium"></th>
-              <th class="!py-2 !pr-3 !font-semibold !text-gray-950">Lim 1,5 mm</th>
-              <th class="!py-2 !font-medium">Iverica / MDF</th>
-            </tr>
-          </thead>
-          <tbody class="!text-gray-700">
-            <tr class="!border-b !border-gray-100">
-              <td class="!py-3 !pr-3 !text-gray-500">Toplota</td>
-              <td class="!py-3 !pr-3">Provodi toplotu</td>
-              <td class="!py-3">Izoluje, zadržava toplotu</td>
-            </tr>
-            <tr class="!border-b !border-gray-100">
-              <td class="!py-3 !pr-3 !text-gray-500">Vlaga</td>
-              <td class="!py-3 !pr-3">Otporan</td>
-              <td class="!py-3">Nadima se</td>
-            </tr>
-            <tr class="!border-b !border-gray-100">
-              <td class="!py-3 !pr-3 !text-gray-500">Trajnost</td>
-              <td class="!py-3 !pr-3">Ne krivi se, boja ne žuti</td>
-              <td class="!py-3">Ivice se oštećuju</td>
-            </tr>
-            <tr>
-              <td class="!py-3 !pr-3 !text-gray-500">Cena</td>
-              <td class="!py-3 !pr-3 !font-semibold !text-gray-950">{{ formatCena(maske[0].cena) }} RSD, bilo koja dimenzija</td>
-              <td class="!py-3">Obračun po dužnom metru</td>
-            </tr>
-          </tbody>
-        </table>
-        <a routerLink="/metalne-maske-za-radijatore" class="!inline-flex !mt-6 !font-semibold !text-gray-950 !underline !underline-offset-4">
-          Više o metalnim maskama za radijatore
-        </a>
-      </div>
+    <div class="material-services flex flex-wrap items-baseline gap-x-7 gap-y-2">
+      <h3>Povezane usluge</h3>
+      <a href="https://plastifikacijasmederevo.rs" target="_blank" rel="noopener noreferrer">Plastifikacija Smederevo</a>
+      <a href="https://laseri.rs/lasersko-secenje-lima">Lasersko sečenje lima</a>
+      <a href="https://maskezaklimu.rs" target="_blank" rel="noopener noreferrer">Maske za klimu po meri</a>
     </div>
   </section>
 

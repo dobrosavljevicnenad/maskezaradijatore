@@ -76,7 +76,7 @@ export class PoMeriComponent implements OnDestroy {
   }
 
   koraci = [
-    { broj: '01', naziv: 'Izmerite radijator', opis: 'Izmervite širinu, visinu i dubinu radijatora. Zabeležite i razmak do zida.' },
+    { broj: '01', naziv: 'Izmerite radijator', opis: 'Izmerite širinu sa ventilom, visinu od poda i dubinu od zida. Na skici označite cevi i podne lajsne.' },
     { broj: '02', naziv: 'Pošaljite dimenzije', opis: 'Pozovite nas ili pošaljite poruku sa dimenzijama i željenom bojom/uzorkom.' },
     { broj: '03', naziv: 'Izrada i dostava', opis: 'Maska se izrađuje CNC tehnologijom u roku od 5–7 radnih dana i šalje na vašu adresu.' },
   ];
